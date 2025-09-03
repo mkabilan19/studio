@@ -7,6 +7,7 @@ import {
   ShoppingCart,
   HeartPulse,
   Package,
+  Wifi,
   LucideIcon,
 } from 'lucide-react';
 
@@ -18,6 +19,7 @@ export const categories: Category[] = [
   { id: 'cat-5', name: 'Shopping', icon: ShoppingCart, color: 'hsl(var(--chart-5))' },
   { id: 'cat-6', name: 'Health', icon: HeartPulse, color: 'hsl(var(--chart-1))' },
   { id: 'cat-7', name: 'Other', icon: Package, color: 'hsl(var(--chart-2))' },
+  { id: 'cat-8', name: 'Internet', icon: Wifi, color: 'hsl(var(--chart-3))' },
 ];
 
 const today = new Date();
@@ -25,6 +27,8 @@ const yesterday = new Date(today);
 yesterday.setDate(yesterday.getDate() - 1);
 const twoDaysAgo = new Date(today);
 twoDaysAgo.setDate(twoDaysAgo.getDate() - 2);
+const threeDaysAgo = new Date(today);
+threeDaysAgo.setDate(threeDaysAgo.getDate() - 3);
 
 export const transactions: Transaction[] = [
   {
@@ -80,6 +84,13 @@ export const transactions: Transaction[] = [
     date: twoDaysAgo.toISOString().split('T')[0],
     category: categories[5], // Health
   },
+  {
+    id: 'txn-8',
+    description: 'Internet Bill',
+    amount: 90.0,
+    date: threeDaysAgo.toISOString().split('T')[0],
+    category: categories[7], // Internet
+  },
 ];
 
 export const budgets: Budget[] = [
@@ -87,4 +98,5 @@ export const budgets: Budget[] = [
     { id: 'bud-2', category: categories[1], amount: 150, spent: 75.20 },
     { id: 'bud-3', category: categories[4], amount: 400, spent: 380.50 },
     { id: 'bud-4', category: categories[3], amount: 100, spent: 110.00 },
+    { id: 'bud-5', category: categories[7], amount: 75, spent: 90.00 },
 ];
