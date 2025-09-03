@@ -1,1 +1,5 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/spending-recategorization-alerts.ts';
+import '@/ai/flows/automatic-transaction-categorization.ts';
